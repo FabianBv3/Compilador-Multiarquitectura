@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { CompileError } from './compiler.mjs';
 import { generateRom } from './rom.mjs';
+import { compileCToGenericRom } from './generic-rom.mjs';
 
 const MAX_SOURCE = 64 * 1024;
 const MAX_ELF = 1024 * 1024;
@@ -81,6 +82,7 @@ function runClang(binary, args, timeout = 10000) {
 }
 
 export async function compileCToRom(request, options = {}) {
+  if (request?.mode === 'general') return compileCToGenericRom(request, options);
   if (!request || typeof request !== 'object' || Array.isArray(request) || typeof request.code !== 'string' || !request.code.trim()) {
     throw new CompileError('Proporciona código C no vacío.', 400, 'EMPTY_SOURCE');
   }
