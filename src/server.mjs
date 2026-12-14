@@ -9,6 +9,11 @@ import { compileCToRom } from './elf-rom.mjs';
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 3001);
 const MAX_BODY = 80 * 1024;
+const MAX_ACTIVE_COMPILATIONS = 1;
+const MAX_COMPILATIONS_PER_MINUTE = 12;
+let activeCompilations = 0;
+let compilationTimes = [];
+
 const PUBLIC_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'public');
 const STATIC_TYPES = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml' };
 async function serveStatic(pathname, res) {
@@ -51,6 +56,22 @@ const server = http.createServer(async (req, res) => {
     send(res, 415, { ok: false, error: { code: 'CONTENT_TYPE', message: 'Usa Content-Type: application/json.' } });
     return;
   }
+  const now = Date.now();
+  compilationTimes = compilationTimes.filter(t => now - t < 60_000);
+  if (compilationTimes.length >= MAX_COMPILATIONS_PER_MINUTE) {
+    send(res, 429, { ok: false, error: {
+      code: 'RATE_LIMIT', message: 'Demasiadas solicitudes. Intenta de nuevo en un minuto.'
+    } });
+    return;
+  }
+  if (activeCompilations >= MAX_ACTIVE_COMPILATIONS) {
+    send(res, 503, { ok: false, error: {
+      code: 'SERVER_BUSY', message: 'El compilador está ocupado. Intenta nuevamente.'
+    } });
+    return;
+  }
+  compilationTimes.push(now);
+  activeCompilations++;
   let data = '';
   let total = 0;
   try {
@@ -67,6 +88,8 @@ const server = http.createServer(async (req, res) => {
     const known = err instanceof CompileError;
     if (!known) console.error('Error inesperado del backend:', err);
     send(res, known ? err.status : 500, { ok: false, error: { code: known ? err.code : 'INTERNAL_ERROR', message: known ? err.message : 'Ocurrió un error interno.' } });
+  } finally {
+    activeCompilations--;
   }
 });
 
