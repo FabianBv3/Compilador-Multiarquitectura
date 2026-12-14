@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#090409" />
+  <meta name="description" content="Compilador de C a ensamblador RISC-V, MIPS y ARM, con exportación experimental de ROM VHDL." />
+  <title>Compilador Multiarquitectura</title>
+  <link rel="stylesheet" href="/assets/style.css" />
+  <script defer src="/assets/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="masthead">
+      <div class="header-waves" aria-hidden="true"></div>
+      <div class="hero-title"><h1>Compilador <span>Multiarquitectura</span></h1><p>C → Ensamblador (RISC-V · MIPS · ARM)</p></div>
+    </header>
+    <main class="main" id="main">
+      <section class="selectors panel" aria-label="Configuración">
+        <div class="selector-box">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></svg>
+          <div class="selector-content"><label id="example-label">Ejemplo de programa:</label><div class="dropdown" id="example-dropdown"><button type="button" class="select-trigger" id="example-trigger" aria-labelledby="example-label example-value" aria-haspopup="listbox" aria-expanded="false"><span id="example-value">Collatz — 27 llega a 1 en 111 pasos</span><span class="chevron"></span></button><div class="select-menu" id="example-menu" role="listbox" aria-labelledby="example-label" hidden></div></div></div>
+        </div>
+        <div class="selector-separator" aria-hidden="true"></div>
+        <div class="selector-box">
+          <svg class="section-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5"/></svg>
+          <div class="selector-content"><label id="arch-label">Arquitectura de destino:</label><div class="dropdown" id="arch-dropdown"><button type="button" class="select-trigger" id="arch-trigger" aria-labelledby="arch-label arch-value" aria-haspopup="listbox" aria-expanded="false"><span id="arch-value">RISC-V</span><span class="chevron"></span></button><div class="select-menu" id="arch-menu" role="listbox" aria-labelledby="arch-label" hidden></div></div></div>
+        </div>
+      </section>
+      <div class="workspace">
+        <section class="editor-panel panel" aria-label="Código fuente C">
+          <div class="panel-head"><div class="head-title"><svg class="head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/></svg><h2>Código fuente (C)</h2></div><div class="file-tab" id="file-name" title="Archivo abierto">programa.c</div></div>
+          <div class="code-box source-box" id="source-box"><div class="line-numbers" id="line-numbers">1</div><div class="code-layer"><pre class="highlight" aria-hidden="true" id="source-highlight"></pre><textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Editor de código C"></textarea></div></div>
+          <div class="button-bar"><button class="action secondary" id="open-file" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></svg>Abrir archivo (.c)</button><input type="file" id="file-input" accept=".c,text/plain" hidden/><button class="action primary" id="compile" type="button"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m7 3 14 9L7 21V3Z"/></svg><span id="compile-label">Compilar</span></button></div>
+        </section>
+        <section class="editor-panel panel" aria-label="Resultado de compilación">
+          <div class="panel-head"><div class="head-title"><svg class="head-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2h7l6 6v13a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3ZM14 2v6h6M10 13l-2 2 2 2M14 13l2 2-2 2"/></svg><h2>Resultado</h2></div><span class="panel-symbol" aria-hidden="true">—</span></div>
+          <div class="result-tabs"><div role="tablist" aria-label="Tipo de resultado" class="tab-list"><button type="button" class="result-tab active" id="tab-asm" role="tab" aria-selected="true">Ensamblador</button><button type="button" class="result-tab" id="tab-vhdl" role="tab" aria-selected="false">MemoriaPrograma.vhd</button></div><button class="copy-control" id="copy-output" type="button" aria-label="Copiar resultado" title="Copiar resultado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg></button></div>
+          <div class="code-box result-box" id="result-box" role="tabpanel" aria-live="polite"><div class="empty-state" id="empty-state"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 2h7l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a3 3 0 0 1 3-3ZM14 2v6h6M9 15l-2 2 2 2M15 15l2 2-2 2"/></svg><strong>Tu ensamblador aparecerá aquí</strong><p>Escribe código C, elige la arquitectura y presiona Compilar.</p></div><pre id="output-text" class="output-text" hidden></pre><div class="vhdl-note" id="vhdl-note" hidden></div></div>
+          <div class="button-bar"><button class="action secondary" id="download-asm" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Descargar ASM</button><button class="action secondary" id="download-vhdl" type="button" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v13m-5-5 5 5 5-5M4 17v4h16v-4"/></svg>Descargar VHDL</button></div>
+        </section>
+      </div>
+      <div class="mid-waves" aria-hidden="true"></div>
+      <div class="accent-wave accent-wave-one" aria-hidden="true"></div>
+      <div class="status" id="status" role="status" aria-live="polite"><span class="status-icon" id="status-icon">⌘</span><span id="status-text">Listo para compilar.</span></div>
+      <div class="accent-wave accent-wave-two" aria-hidden="true"></div>
+      <div class="github-row"><button class="github-btn" type="button" id="github-btn" title="Configura la dirección del repositorio en assets/app.js"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .8A11.2 11.2 0 0 0 8.46 22.62c.56.1.76-.24.76-.54v-2.13c-3.1.67-3.76-1.31-3.76-1.31-.51-1.3-1.25-1.64-1.25-1.64-1.02-.7.08-.69.08-.69 1.13.08 1.73 1.15 1.73 1.15 1 .1 1.94-.7 2.39-1.3.1-.72.4-1.3.72-1.6-2.48-.28-5.08-1.24-5.08-5.53 0-1.22.44-2.22 1.15-3-.11-.28-.5-1.42.11-2.95 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.53.22 2.67.11 2.96.72.78 1.15 1.78 1.15 3 0 4.3-2.6 5.24-5.1 5.51.42.37.8 1.1.8 2.22v3.29c0 .3.2.65.77.54A11.2 11.2 0 0 0 12 .8Z"/></svg><span id="github-label">Repositorio de GitHub · Pendiente de configurar</span></button></div>
+    </main>
+    <footer class="footer-waves" aria-hidden="true"></footer>
+  </div>
+  <div class="modal-backdrop" id="modal-backdrop" hidden><div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-details"><div class="modal-head"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3 10 18H2L12 3ZM12 9v5m0 3v1"/></svg><div><h2 id="modal-title">Error de compilación</h2><p id="modal-subtitle">Revisa el diagnóstico</p></div><button class="close-modal" type="button" id="close-modal" aria-label="Cerrar">×</button></div><pre id="modal-details"></pre><button class="action primary modal-confirm" id="modal-confirm" type="button">Entendido</button></div></div>
+</body>
+</html>

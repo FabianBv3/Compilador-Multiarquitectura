@@ -1,0 +1,22 @@
+COMPILADOR MULTIARQUITECTURA - DISEÑO FIEL V6
+
+La actualización contiene únicamente archivos visuales:
+ index.html
+ assets/style.css
+ assets/waves.svg
+ assets/middle-waves.svg
+ assets/footer-waves.svg
+
+El archivo assets/app.js NO SE INCLUYE NI SE REEMPLAZA.
+El backend Node.js, Clang, las rutas HTTP y las pruebas NO SE CAMBIAN.
+
+EN UBUNTU:
+1. Deja el servidor npm start anterior funcionando si ya está abierto.
+2. Abre una SEGUNDA terminal y ejecuta este comando (copiar en una sola línea):
+
+unzip -o ~/Descargas/Compilador-Multiarquitectura-Visual-V6-Boceto.zip -d ~/Descargas/Compilador-Multiarquitectura-Web-Integrado/Compilador-Multiarquitectura-Web/backend/public/
+
+3. En Chrome, abre http://127.0.0.1:3001/ y presiona Ctrl+0, luego Ctrl+Shift+R.
+4. Para ver toda la página utiliza el desplazamiento vertical sin reducir zoom.
+
+Esta entrega se verificó estructuralmente (CSS y SVG). El navegador automatizado del entorno de preparación bloqueó la carga local, por lo que aún requiere inspección visual en Ubuntu.

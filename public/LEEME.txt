@@ -1,0 +1,3 @@
+Actualización del botón GitHub para el Compilador Multiarquitectura.
+Solo reemplaza public/assets/app.js. No modifica V9 CSS, SVG, HTML ni backend.
+Enlace: https://github.com/FabianBv3/Compilador-Multiarquitectura

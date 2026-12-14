@@ -1,0 +1,8 @@
+ACTUALIZACION VISUAL V4 — solo interfaz
+
+1. Con el servidor actual abierto, extrae el ZIP dentro de la carpeta backend/public (sobrescribiendo index.html y assets).
+2. Actualiza Chrome con Ctrl+Shift+R. No hace falta reiniciar npm start.
+3. No se modifican app.js, backend ni tests.
+
+Ruta exacta utilizada por el usuario:
+~/Descargas/Compilador-Multiarquitectura-Web-Integrado/Compilador-Multiarquitectura-Web/backend/public/

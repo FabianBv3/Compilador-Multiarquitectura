@@ -1,0 +1,16 @@
+{
+  "name": "compilador-multiarquitectura-backend",
+  "version": "5.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend de compilación real de C a ASM para RISC-V, MIPS y ARM",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:tools": "node src/check-tools.mjs"
+  }
+}
