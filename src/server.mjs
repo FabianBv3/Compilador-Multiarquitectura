@@ -9,6 +9,11 @@ import { compileCToRom } from './elf-rom.mjs';
 const HOST = process.env.HOST || '127.0.0.1';
 const PORT = Number(process.env.PORT || 3001);
 const MAX_BODY = 80 * 1024;
+const COMPILATION_ENABLED =
+  process.env.COMPILATION_ENABLED === 'true' ||
+  (process.env.COMPILATION_ENABLED !== 'false' &&
+   process.env.NODE_ENV !== 'production');
+
 const MAX_ACTIVE_COMPILATIONS = 1;
 const MAX_COMPILATIONS_PER_MINUTE = 12;
 let activeCompilations = 0;
@@ -50,6 +55,16 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method !== 'POST' || !['/api/compile', '/api/rom', '/api/rom/from-c'].includes(pathname)) {
     send(res, 404, { ok: false, error: { code: 'NOT_FOUND', message: 'Ruta no encontrada.' } });
+    return;
+  }
+  if (!COMPILATION_ENABLED) {
+    send(res, 503, {
+      ok: false,
+      error: {
+        code: 'COMPILATION_DISABLED',
+        message: 'La compilación está temporalmente deshabilitada en esta vista previa.'
+      }
+    });
     return;
   }
   if (!req.headers['content-type']?.toLowerCase().startsWith('application/json')) {
